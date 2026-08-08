@@ -1,35 +1,37 @@
-public class TrafficSignalStreak {
+public class MovieReviewProfiler {
 
-    static void findLongestStreak(String signalLog) {
+    static void classifyWordLengths(String review) {
 
-        int currentStreak = 1;
-        int longestStreak = 1;
+        String[] words = review.split("\\s+");
 
-        char longestColor = signalLog.charAt(0);
+        int shortWords = 0;
+        int mediumWords = 0;
+        int longWords = 0;
 
-        for (int i = 1; i < signalLog.length(); i++) {
+        for (int i = 0; i < words.length; i++) {
 
-            if (signalLog.charAt(i) == signalLog.charAt(i - 1)) {
-                currentStreak++;
+            int length = words[i].length();
+
+            if (length >= 1 && length <= 4) {
+                shortWords++;
+            } 
+            else if (length >= 5 && length <= 8) {
+                mediumWords++;
             } 
             else {
-                currentStreak = 1;
-            }
-
-            if (currentStreak > longestStreak) {
-                longestStreak = currentStreak;
-                longestColor = signalLog.charAt(i);
+                longWords++;
             }
         }
 
-        System.out.println("Longest Streak: '" + longestColor
-                + "' repeated " + longestStreak + " times");
+        System.out.println("Short: " + shortWords);
+        System.out.println("Medium: " + mediumWords);
+        System.out.println("Long: " + longWords);
     }
 
     public static void main(String[] args) {
 
-        String signalLog = "RRGGGYRR";
+        String review = "This movie was absolutely fantastic and thrilling";
 
-        findLongestStreak(signalLog);
+        classifyWordLengths(review);
     }
 }
